@@ -29,3 +29,91 @@ public class Webpage {
  driver.quit();
  }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+7th 
+
+
+
+import java.io.File;
+public class DesktopItemCounter {
+ public static void main(String[] args) {
+ // Get user's home directory
+ String desktopPath = System.getProperty("user.home") + "\\Desktop";
+ // Desktop path (works for most systems)
+ File desktopFolder = new File(desktopPath);
+ if (desktopFolder.exists() && desktopFolder.isDirectory()) {
+ File[] items = desktopFolder.listFiles();
+ if (items != null) {
+ System.out.println("Number of items on Desktop: " + items.length);
+ for(File item:items)
+ {
+ 
+System.out.println("-" + item.getName());
+ }
+ }
+ else 
+ {
+ System.out.println("could not read contents of Desktop");
+ }
+ } else 
+ {
+ System.out.println("Desktop folder not found at :" + desktopPath);
+}
+}
+}
+
+
+
+
+8tg
+
+
+
+package webpage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.List;
+public class Objects {
+ public static void main(String[] args) {
+ // Initialize WebDriver
+ WebDriver driver = new ChromeDriver();
+ try {
+ // Open webpage
+ driver.get("https://example.com");
+ // Maximize window
+ driver.manage().window().maximize();
+ // Wait for page to load (10 seconds)
+ Thread.sleep(10000);
+ // Get all elements
+ List<WebElement> allElements = driver.findElements(By.xpath("//*"));
+ // Print total count
+ System.out.println("Total number of objects on the page: " + 
+allElements.size());
+ // Print each tag name
+ for (WebElement element : allElements) {
+ System.out.println("- <" + element.getTagName() + ">");
+ }
+ } catch (InterruptedException e) {
+ System.out.println("Thread interrupted: " + e.getMessage());
+ } 
+ catch (Exception e) {
+ e.printStackTrace();
+ } finally {
+ // Close browser
+ driver.quit();
+ }
+ }
+}
