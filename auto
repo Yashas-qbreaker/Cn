@@ -1,0 +1,31 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+public class Webpage {
+ public static void main(String[] args) {
+ // Launch browser
+ WebDriver driver = new ChromeDriver();
+ // Open login page
+ driver.get("https://the-internet.herokuapp.com/login");
+ // Maximize window
+ driver.manage().window().maximize();
+ // Locate username field and enter value
+ WebElement username = driver.findElement(By.id("username"));
+ username.sendKeys("tomsmith");
+ // Locate password field and enter value
+ WebElement password = driver.findElement(By.id("password"));
+ password.sendKeys("SuperSecretPassword!");
+ // Click login button
+ WebElement loginBtn = driver.findElement(By.id("submit"));
+ loginBtn.click();
+ // Optional: wait and verify login
+ try {
+ Thread.sleep(3000);
+ } catch (InterruptedException e) {
+ e.printStackTrace();
+ }
+ // Close browser
+ driver.quit();
+ }
+}
